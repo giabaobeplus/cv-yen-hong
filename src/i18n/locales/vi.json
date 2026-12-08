@@ -136,11 +136,12 @@
       "Các chứng chỉ chuyên môn giúp củng cố kiến thức về kế toán, tài chính và phân tích dữ liệu, đồng thời nâng cao năng lực quản lý và ra quyết định trong môi trường doanh nghiệp."
     ],
     "list": [
-      { "id": "certificate-3", "title": "Chứng chỉ hành nghề Đại lý thuế", "image": "/certificates/certificate-3.png" },
-      { "id": "certificate-2", "title": "Chứng chỉ Kế toán trưởng", "image": "/certificates/certificate-2.png" },
-      { "id": "certificate-1", "title": "Chứng chỉ hành nghề Kế toán (APC)", "image": "/certificates/certificate-1.png" },
-      { "id": "certificate-4", "title": "Bằng Cử nhân Kế toán", "image": "/certificates/certificate-4.png" },
-      { "id": "certificate-5", "title": "Bằng Cử nhân Kế toán", "image": "/certificates/certificate-5.png" }
+      { "id": "certificate-1", "title": "Chứng chỉ Kế toán viên (APC)", "image": "/certificates/certificate-1.png" },
+      { "id": "certificate-6", "title": "Chứng chỉ Bồi dưỡng Kế toán trưởng", "image": "/certificates/certificate-6.png" },
+      { "id": "certificate-2", "title": "Phân tích & Trực quan hóa dữ liệu với Power BI - Nâng cao", "image": "/certificates/certificate-2.png" },
+      { "id": "certificate-3", "title": "VBA & Macro trong Excel", "image": "/certificates/certificate-3.png" },
+      { "id": "certificate-4", "title": "Quản lý dữ liệu trong Excel", "image": "/certificates/certificate-4.png" },
+      { "id": "certificate-5", "title": "Ngôn ngữ truy vấn dữ liệu (SQL)", "image": "/certificates/certificate-5.png" }
     ]
   },
   "trustedBy": {

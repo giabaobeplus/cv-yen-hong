@@ -1,14 +1,21 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "gsap";
 import { useTranslation } from "react-i18next";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
 import { Award, X } from "lucide-react";
+import autoCertificates from "virtual:certificates";
 import { ANIM, fadeUpVars } from "../../lib/animations";
 
 import "swiper/css";
 import "swiper/css/pagination";
+
+function formatFallbackTitle(id) {
+    return id
+        .replace(/[-_]+/g, " ")
+        .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
 
 function CertificateImage({ image, title, onClick }) {
     const [failed, setFailed] = useState(false);
@@ -44,34 +51,33 @@ function CertificateImage({ image, title, onClick }) {
 }
 
 function CertificateLightbox({ items, activeIndex, onClose }) {
-    const [mounted, setMounted] = useState(false);
     const [visible, setVisible] = useState(false);
+    const closeTimerRef = useRef(null);
 
     useEffect(() => {
-        if (activeIndex === null) return;
-
-        setMounted(true);
-        setVisible(false);
-
+        let raf2 = null;
         const raf1 = requestAnimationFrame(() => {
-            const raf2 = requestAnimationFrame(() => setVisible(true));
-            return () => cancelAnimationFrame(raf2);
+            raf2 = requestAnimationFrame(() => setVisible(true));
         });
 
-        return () => cancelAnimationFrame(raf1);
-    }, [activeIndex]);
+        return () => {
+            cancelAnimationFrame(raf1);
+            if (raf2 !== null) cancelAnimationFrame(raf2);
+            if (closeTimerRef.current !== null) {
+                window.clearTimeout(closeTimerRef.current);
+            }
+        };
+    }, []);
 
-    const handleClose = () => {
+    const handleClose = useCallback(() => {
+        if (closeTimerRef.current !== null) return;
         setVisible(false);
-        window.setTimeout(() => {
-            setMounted(false);
+        closeTimerRef.current = window.setTimeout(() => {
             onClose();
         }, 350);
-    };
+    }, [onClose]);
 
     useEffect(() => {
-        if (!mounted) return;
-
         const handleKeyDown = (e) => {
             if (e.key === "Escape") handleClose();
         };
@@ -80,8 +86,7 @@ function CertificateLightbox({ items, activeIndex, onClose }) {
         return () => {
             document.removeEventListener("keydown", handleKeyDown);
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [mounted]);
+    }, [handleClose]);
 
     // #smooth-content (App.jsx) bị GSAP ScrollSmoother gắn CSS "transform" để
     // tạo hiệu ứng cuộn mượt. Theo spec CSS, một ancestor có "transform" sẽ
@@ -95,8 +100,6 @@ function CertificateLightbox({ items, activeIndex, onClose }) {
     // #smooth-content, để "fixed" lại neo theo viewport thật như bình
     // thường. Cố tình KHÔNG khoá scroll/pause ScrollSmoother khi mở modal —
     // vẫn để nền cuộn bình thường, tránh giật khi mở/đóng lightbox.
-    if (!mounted || activeIndex === null) return null;
-
     return createPortal(
         <div
             className={`fixed inset-0 z-50 flex items-center justify-center bg-black/85 px-4 py-10 backdrop-blur-sm transition-opacity duration-350 ease-out ${
@@ -178,7 +181,27 @@ function Certificates() {
     const [activeIndex, setActiveIndex] = useState(null);
 
     const certificatesIntro = t("certificates.intro", { returnObjects: true });
-    const certificatesList = t("certificates.list", { returnObjects: true });
+    const i18nCertificates = t("certificates.list", { returnObjects: true });
+
+    const certificatesList = useMemo(() => {
+        const metaMap = new Map(
+            Array.isArray(i18nCertificates)
+                ? i18nCertificates.map((item, idx) => [item.id, { ...item, order: idx }])
+                : []
+        );
+
+        return autoCertificates
+            .map((cert, idx) => {
+                const meta = metaMap.get(cert.id);
+                return {
+                    id: cert.id,
+                    image: cert.image,
+                    title: meta?.title || formatFallbackTitle(cert.id),
+                    order: meta ? meta.order : autoCertificates.length + idx,
+                };
+            })
+            .sort((a, b) => a.order - b.order);
+    }, [i18nCertificates]);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -265,11 +288,13 @@ function Certificates() {
                 </Swiper>
             </div>
 
-            <CertificateLightbox
-                items={certificatesList}
-                activeIndex={activeIndex}
-                onClose={() => setActiveIndex(null)}
-            />
+            {activeIndex !== null && (
+                <CertificateLightbox
+                    items={certificatesList}
+                    activeIndex={activeIndex}
+                    onClose={() => setActiveIndex(null)}
+                />
+            )}
 
             {/* Scoped overrides: pill-shaped pagination, kept local to this section */}
             <style>{`

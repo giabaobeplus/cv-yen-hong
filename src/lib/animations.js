@@ -86,7 +86,7 @@ export async function switchLanguageSmooth(i18nInstance, nextLang) {
 
   // Progress tương đối (0–1) để sau khi chiều cao trang đổi vẫn đứng gần
   // cùng "vùng" nội dung, không bị nhảy về đầu hoặc cuối trang.
-  let progress = 0;
+  let progress;
   if (smoother) {
     progress = smoother.progress;
   } else {

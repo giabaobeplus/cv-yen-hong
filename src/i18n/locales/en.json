@@ -136,11 +136,12 @@
       "Professional certifications help strengthen expertise in accounting, finance, and data analysis, while enhancing management and decision-making capabilities in a business environment."
     ],
     "list": [
-      { "id": "certificate-3", "title": "Tax Agent Practicing Certificate", "image": "/certificates/certificate-3.png" },
-      { "id": "certificate-2", "title": "Chief Accountant Certificate", "image": "/certificates/certificate-2.png" },
-      { "id": "certificate-1", "title": "Accounting Practice Certificate (APC)", "image": "/certificates/certificate-1.png" },
-      { "id": "certificate-4", "title": "Bachelor of Accounting", "image": "/certificates/certificate-4.png" },
-      { "id": "certificate-5", "title": "Bachelor of Accounting", "image": "/certificates/certificate-5.png" }
+      { "id": "certificate-1", "title": "Accountant's Certificate (APC)", "image": "/certificates/certificate-1.png" },
+      { "id": "certificate-6", "title": "Chief Accountant Certificate", "image": "/certificates/certificate-6.png" },
+      { "id": "certificate-2", "title": "Analyzing & Visualizing Data with Power BI - Advanced", "image": "/certificates/certificate-2.png" },
+      { "id": "certificate-3", "title": "VBA & Macro in Excel", "image": "/certificates/certificate-3.png" },
+      { "id": "certificate-4", "title": "Data Management in Excel", "image": "/certificates/certificate-4.png" },
+      { "id": "certificate-5", "title": "Structured Query Language (SQL)", "image": "/certificates/certificate-5.png" }
     ]
   },
   "trustedBy": {
